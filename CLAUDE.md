@@ -13,7 +13,7 @@ Altes Kindle Paperwhite (E-Ink) als Dauer-Dashboard: Ein Python-Skript rendert e
 - `config.json` – Ort, Anzeigeoptionen (nicht im Git, wenn Zugangsdaten enthalten sind)
 - `output/dashboard.png` – gedrehtes Bild (758x1024), wird vom Kindle abgeholt
 - `output/vorschau.png` – Querformat-Vorschau (1024x758), nur zum Ansehen
-- `kindle/` – Skripte, die auf dem Kindle laufen (Shell, KUAL-Erweiterung)
+- `kindle/scriptlets/` – Shell-Skripte, die auf dem Kindle in `documents/` liegen
 - `.venv/` – virtuelle Umgebung (Pillow, requests)
 
 ## Befehle
@@ -28,9 +28,15 @@ Altes Kindle Paperwhite (E-Ink) als Dauer-Dashboard: Ein Python-Skript rendert e
 - Keine Zugangsdaten in Dateien im Projekt, die ins Git gehen.
 
 ## Stand
-- Jailbreak: durchgeführt (vom Nutzer)
-- Renderer: fertig (Uhrzeit, Datum, Wetter Köln Rath/Heumar, Top-Meldung aus Zeit-Newsticker `newsfeed.zeit.de/news/index`)
-- GitHub: Repo https://github.com/DerPaffi/kindle-dashboard (öffentlich), Pages aktiv, Workflow läuft alle 15 Min
-- Bild-URL für den Kindle: https://derpaffi.github.io/kindle-dashboard/dashboard.png (steht in `kindle/dashboard/url.txt`)
-- Kindle-Erweiterung `kindle/dashboard/` (KUAL-Menü, Shell-Skripte) vorbereitet, noch nicht auf dem Gerät getestet
-- Offen: Ordner nach `/mnt/us/extensions/dashboard` kopieren, KUAL/FBInk prüfen, TLS-Zugriff und Drehrichtung testen
+- Jailbreak per WinterBreak (vom Nutzer); KUAL ist dort veraltet, Programme laufen als Scriptlets (.sh in `documents/`) und per KPM (`;kpm install …` in der Suchleiste). KOReader ist installiert.
+- Renderer fertig: Querformat, Datum, Wetter Köln Rath/Heumar, Top-Meldung aus Zeit-Newsticker (`newsfeed.zeit.de/news/index`). Keine Uhrzeit im Bild.
+- GitHub: https://github.com/DerPaffi/kindle-dashboard (öffentlich), Pages aktiv, Workflow alle 15 Min
+- Bild-URL: https://derpaffi.github.io/kindle-dashboard/dashboard.png (fest in den Scriptlets)
+- Kindle läuft im Dauerbetrieb mit `kindle/scriptlets/Dashboard_AnAus.sh` (vom Nutzer bestätigt)
+
+## Erkenntnisse vom Gerät
+- Anzeige per `eips -g` (stock). Das FBInk von KOReader hat KEINE Bildunterstützung.
+- Die Kindle-Oberfläche überzeichnet das Bild, daher `stop framework` im Dauerbetrieb.
+- Beenden: Kindle neu starten (Einschalttaste ca. 40 s), da die Oberfläche angehalten ist.
+- Download per HTTPS (curl) funktioniert; WLAN braucht nach dem Einschalten einige Sekunden, daher Wiederholungen.
+- Log auf dem Kindle: `dashboard.log` im Hauptordner. `WLAN_AUS=1` im Skript schaltet WLAN zwischen den Updates aus.
