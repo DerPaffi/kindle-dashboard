@@ -1,0 +1,13 @@
+{
+  "items": [
+    {
+      "name": "Dashboard",
+      "priority": 1,
+      "items": [
+        { "name": "Einmal aktualisieren (Test)", "priority": 1, "action": "bin/einmal.sh", "exitmenu": false, "refresh": false, "status": true },
+        { "name": "Dauerbetrieb starten", "priority": 2, "action": "bin/start.sh", "exitmenu": true, "refresh": false },
+        { "name": "Dauerbetrieb beenden", "priority": 3, "action": "bin/stop.sh", "exitmenu": true, "refresh": false }
+      ]
+    }
+  ]
+}
