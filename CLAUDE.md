@@ -30,6 +30,7 @@ Altes Kindle Paperwhite (E-Ink) als Dauer-Dashboard: Ein Python-Skript rendert e
 ## Stand
 - Jailbreak: durchgeführt (vom Nutzer)
 - Renderer: fertig (Uhrzeit, Datum, Wetter Köln Rath/Heumar, Top-Meldung aus Zeit-Newsticker `newsfeed.zeit.de/news/index`)
-- GitHub-Workflow `.github/workflows/dashboard.yml` vorbereitet, noch nicht veröffentlicht (Repo und Pages fehlen)
-- Kindle-Erweiterung `kindle/dashboard/` (KUAL-Menü, Shell-Skripte) vorbereitet, ungetestet; `url.txt` muss noch die echte Pages-Adresse bekommen
-- Offen: KUAL/FBInk auf dem Gerät prüfen, TLS-Zugriff auf GitHub Pages testen
+- GitHub: Repo https://github.com/DerPaffi/kindle-dashboard (öffentlich), Pages aktiv, Workflow läuft alle 15 Min
+- Bild-URL für den Kindle: https://derpaffi.github.io/kindle-dashboard/dashboard.png (steht in `kindle/dashboard/url.txt`)
+- Kindle-Erweiterung `kindle/dashboard/` (KUAL-Menü, Shell-Skripte) vorbereitet, noch nicht auf dem Gerät getestet
+- Offen: Ordner nach `/mnt/us/extensions/dashboard` kopieren, KUAL/FBInk prüfen, TLS-Zugriff und Drehrichtung testen
